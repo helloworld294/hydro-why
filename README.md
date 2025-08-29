@@ -3,7 +3,16 @@
 ### 介绍
 hydro(Hydro - Next generation high performance online-judge platform - 新一代高效强大的信息学在线测评系统 (a.k.a. vj5))
 来自why的二开版本，使用请您注明仓库地址，谢谢
-
+当前的二开内容：
+1.美化首页
+<img width="1761" height="976" alt="image" src="https://github.com/user-attachments/assets/540601e5-2236-402d-bcfe-05541fd912ba" />
+2.最近提交统计
+<img width="1779" height="587" alt="image" src="https://github.com/user-attachments/assets/797d0e9a-a39a-434d-9086-198220717506" />
+3.简易课程（路游改了）
+<img width="2757" height="731" alt="image" src="https://github.com/user-attachments/assets/9a0cff47-f852-4425-b987-68a99e88b878" />
+4.圆角
+5.自定义难度以及AC率
+<img width="496" height="299" alt="image" src="https://github.com/user-attachments/assets/4d209629-d669-4905-8280-ed35a1d81025" />
 ### 如何安装
 #### 依赖
 本项目在hydro开发板二开，在安装之前，请注意您的依赖问题。
