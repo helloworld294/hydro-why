@@ -1,0 +1,32 @@
+{% macro render_difficulty(difficulty) %}
+<!-- DEBUG: difficulty={{ difficulty }} -->
+{% if difficulty %}
+  {% set difficulty_num = difficulty|int %}
+  <!-- DEBUG: difficulty_num={{ difficulty_num }} -->
+  {% if difficulty_num == 1 %}
+    <span class="difficulty-tag difficulty-1">入门</span>
+  {% elif difficulty_num == 2 %}
+    <span class="difficulty-tag difficulty-2">普及-</span>
+  {% elif difficulty_num == 3 %}
+    <span class="difficulty-tag difficulty-3">普及/提高-</span>
+  {% elif difficulty_num == 4 %}
+    <span class="difficulty-tag difficulty-4">普及+/提高</span>
+  {% elif difficulty_num == 5 %}
+    <span class="difficulty-tag difficulty-5">提高+/省选-</span>
+  {% elif difficulty_num == 6 %}
+    <span class="difficulty-tag difficulty-6">省选/NOI-</span>
+  {% elif difficulty_num == 7 %}
+    <span class="difficulty-tag difficulty-7">NOI/NOI+/CTSC</span>
+  {% elif difficulty_num == 8 %}
+    <span class="difficulty-tag difficulty-8">NOI/NOI+/CTSC</span>
+  {% elif difficulty_num == 9 %}
+    <span class="difficulty-tag difficulty-9">NOI/NOI+/CTSC</span>
+  {% elif difficulty_num == 10 %}
+    <span class="difficulty-tag difficulty-10">IOI</span>
+  {% else %}
+    <span class="difficulty-tag difficulty-unknown">{{ difficulty }}</span>
+  {% endif %}
+{% else %}
+  <span class="difficulty-tag difficulty-none">暂无评定</span>
+{% endif %}
+{% endmacro %}

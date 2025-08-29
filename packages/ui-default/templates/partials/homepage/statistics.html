@@ -1,0 +1,99 @@
+{% set data = payload %}
+<div class="section">
+  <div class="section__header">
+    <h1 class="section__title">{{ _('Recent Week Submission Statistics') }}</h1>
+  </div>
+  <div class="section__body">
+    <canvas id="submissionChart" width="400" height="200"></canvas>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+(function() {
+    const data = {{ data | json | safe }};
+    
+    const ctx = document.getElementById('submissionChart');
+    if (!ctx) return;
+    
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: data.dates,
+            datasets: [
+                {
+                    label: '{{ _("Total") }}',
+                    data: data.total,
+                    borderColor: 'rgb(54, 162, 235)',
+                    backgroundColor: 'rgba(54, 162, 235, 0.2)',
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: 'rgb(54, 162, 235)',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 4
+                },
+                {
+                    label: '{{ _("Passed") }}',
+                    data: data.passed,
+                    borderColor: 'rgb(75, 192, 192)',
+                    backgroundColor: 'rgba(75, 192, 192, 0.2)',
+                    fill: true,
+                    tension: 0.4,
+                    pointBackgroundColor: 'rgb(75, 192, 192)',
+                    pointBorderColor: '#fff',
+                    pointBorderWidth: 2,
+                    pointRadius: 4
+                }
+            ]
+        },
+        options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    position: 'top',
+                    labels: {
+                        usePointStyle: true,
+                        padding: 10,
+                        font: { size: 12 }
+                    }
+                },
+                tooltip: {
+                    mode: 'index',
+                    intersect: false
+                }
+            },
+            scales: {
+                x: {
+                    display: true,
+                    title: {
+                        display: true,
+                        text: '{{ _("Date") }}',
+                        font: { size: 12 }
+                    },
+                    ticks: { font: { size: 10 } }
+                },
+                y: {
+                    display: true,
+                    title: {
+                        display: true,
+                        text: '{{ _("Submissions") }}',
+                        font: { size: 12 }
+                    },
+                    beginAtZero: true,
+                    ticks: {
+                        stepSize: 10,
+                        font: { size: 10 }
+                    }
+                }
+            },
+            interaction: {
+                mode: 'nearest',
+                axis: 'x',
+                intersect: false
+            }
+        }
+    });
+})();
+</script>

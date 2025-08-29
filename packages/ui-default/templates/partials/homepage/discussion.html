@@ -1,0 +1,124 @@
+{% set ddocs = payload[0] %}
+{% set vndict = payload[1] %}
+{% if ddocs.length %}
+  <div class="section page--discussion_main discussion-cards-section">
+    <div class="section__header">
+      <h1 class="section__title">
+        <span class="icon icon-comment"></span>
+        {{ _('Discussion') }}
+      </h1>
+    </div>
+    <div class="section__body">
+      <div class="discussion-cards-list">
+        {%- for ddoc in ddocs -%}
+          <div class="discussion-card">
+            <div class="discussion-card-header">
+              <div class="discussion-title">
+                <a href="{{ url('discussion_detail', did=ddoc.docId) }}" data-emoji-enabled>{{ ddoc.title }}</a>
+              </div>
+              <div class="discussion-status">
+                <span class="status-badge status-discussion">{{ _(model.document.TYPE_TEXTS[ddoc.docType]) }}</span>
+              </div>
+            </div>
+            <div class="discussion-card-content">
+              <div class="discussion-meta">
+                <span class="meta-item">
+                  <span class="icon icon-user"></span>
+                  {{ user.render_inline(ddict[ddoc.owner], levelbadge=false) }}
+                </span>
+                <span class="meta-item">
+                  <span class="icon icon-clock"></span>
+                  {{ datetimeSpan(ddoc.updateAt)|safe }}
+                </span>
+                <span class="meta-item">
+                  <span class="icon icon-message"></span>
+                  {{ ddoc.replyCount|default(0) }} {{ _('replies') }}
+                </span>
+              </div>
+            </div>
+          </div>
+        {%- endfor -%}
+      </div>
+    </div>
+    <ul class="pager pager-bottom"><li>
+      <a class="pager__item next link" href="{{ url('discussion_main') }}">{{ _('More') }} ></a>
+    </li></ul>
+  </div>
+
+  <style>
+  .discussion-cards-section {
+    margin-bottom: 20px;
+  }
+  
+  .discussion-cards-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  
+  .discussion-card {
+    border: 1px solid #e8f5e5;
+    border-radius: 8px;
+    overflow: hidden;
+    background: white;
+    transition: all 0.3s ease;
+  }
+  
+  .discussion-card:hover {
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    transform: translateY(-1px);
+  }
+  
+  .discussion-card-header {
+    background: #f1f8e9;
+    padding: 12px 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #e8f5e5;
+  }
+  
+  .discussion-title {
+    font-weight: 600;
+    color: #2c3e50;
+    font-size: 14px;
+    flex: 1;
+  }
+  
+  .discussion-title a {
+    color: inherit;
+    text-decoration: none;
+  }
+  
+  .discussion-title a:hover {
+    color: #007bff;
+  }
+  
+  .discussion-status {
+    display: flex;
+    align-items: center;
+  }
+  
+  .discussion-card-content {
+    padding: 12px 16px;
+  }
+  
+  .discussion-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  
+  .meta-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 11px;
+    color: #6c757d;
+  }
+  
+  .meta-item .icon {
+    font-size: 12px;
+  }
+  </style>
+{% endif %}
