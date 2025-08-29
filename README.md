@@ -23,7 +23,7 @@ LANG=zh . <(curl https://hydro.ac/setup.sh)
 然后 pm2 stop hydrooj
 #### 安装
 ```
-git clone  /root/Hydro --recursive # 下载至 /root/Hydro 文件夹
+git clone https://gitee.com/whysblog/hydro-why.git  /root/Hydro --recursive # 下载至 /root/Hydro 文件夹
 cd /root/Hydro # 进入工作目录
 yarn # 安装依赖包
 yarn build:ui:production # 编译前端
